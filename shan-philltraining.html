@@ -513,6 +513,86 @@
   html[data-theme="dark"] .status-label{ color:#FFD08A; }
   @media (max-width:560px){ .status-strip-inner{ padding:20px 20px; } }
 
+  /* ---------- Milestone banner (CVQ certificates awarded) ----------
+     Dated, time-stamped achievement content added 2026-10-26. Green accent
+     (achievement) on purpose, so it reads differently from the amber
+     "Currently Training" strip below it. Same tokens/radius/shadow as the
+     rest of the page; dark mode uses the existing --accent-green token. */
+  .milestone{ padding:48px 0 0; scroll-margin-top:88px; }
+  .milestone-inner{
+    position:relative; overflow:hidden;
+    display:grid; grid-template-columns:auto 1fr; gap:34px; align-items:center;
+    background:radial-gradient(circle at 0% 0%, rgba(0,147,58,.10), transparent 55%), var(--surface);
+    border:1.5px solid #9ED9B5; border-left:5px solid var(--green-deep);
+    border-radius:var(--radius-m); padding:30px 36px; box-shadow:var(--shadow);
+  }
+  .milestone-confetti{
+    position:absolute; top:0; right:0; width:130px; height:73px;
+    pointer-events:none; z-index:0;
+  }
+  .milestone-stat, .milestone-body{ position:relative; z-index:1; }
+  .milestone-stat{ text-align:center; min-width:150px; }
+  .milestone-num{
+    display:block; font-family:'Fraunces',serif; font-weight:600; font-size:5.2rem; line-height:1;
+    color:var(--accent-green); letter-spacing:-0.02em; font-variant-numeric:tabular-nums;
+  }
+  .milestone-num-label{
+    display:block; margin-top:8px; font-size:12.5px; font-weight:700; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft);
+  }
+  .milestone-label{
+    display:inline-flex; align-items:center; gap:8px; margin-bottom:8px;
+    font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--accent-green);
+  }
+  .milestone-body h2{ font-size:clamp(1.5rem, 2.6vw, 2rem); line-height:1.15; margin:0 0 12px; }
+  .milestone-body p{ font-size:16px; line-height:1.65; color:var(--ink); margin:0 0 10px; }
+  .milestone-split{ list-style:none; margin:2px 0 14px; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
+  .milestone-split li{
+    display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:4px 7px;
+    background:var(--mist); border:1px solid var(--line); border-radius:12px;
+    padding:9px 14px; font-size:14.5px; color:var(--ink); line-height:1.4;
+  }
+  .milestone-split strong{ font-family:'Fraunces',serif; font-size:1.35rem; color:var(--accent-green); line-height:1; }
+  .milestone-split span{ color:var(--ink-soft); }
+  .milestone-links{ display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:14px; }
+  .milestone-links a.card-link{
+    font-weight:600; font-size:14.5px; color:var(--accent-blue);
+    text-decoration:none; display:inline-block; line-height:1.45;
+  }
+  /* inline-block (not inline-flex) so a link that wraps on a phone keeps its arrow
+     right after the last word instead of floating off to the far edge */
+  .milestone-links a.card-link .arrow{ display:inline-block; margin-left:6px; transition:transform .2s var(--ease); }
+  .milestone-links a.card-link:hover .arrow{ transform:translateX(4px); }
+  html[data-theme="dark"] .milestone-inner{
+    background:radial-gradient(circle at 0% 0%, rgba(79,217,138,.12), transparent 55%), var(--surface);
+    border-color:#1F5A3A; border-left-color:#4FD98A;
+  }
+  @media (max-width:700px){
+    .milestone-inner{ grid-template-columns:1fr; gap:14px; padding:24px 22px; }
+    .milestone-stat{ display:flex; align-items:baseline; gap:12px; text-align:left; min-width:0; }
+    .milestone-num{ font-size:3.8rem; }
+    .milestone-num-label{ margin-top:0; }
+    .milestone-confetti{ width:110px; height:62px; }
+  }
+
+  /* Trust-strip milestone item. The row gains a 5th column only while this
+     item exists (.has-milestone); delete the item and the class together and
+     the strip returns to its original 4-up layout. */
+  .trust-milestone{ background:linear-gradient(180deg, rgba(0,147,58,.07), transparent 70%); }
+  .trust-milestone .trust-title{ color:var(--accent-green); }
+  .trust-row.has-milestone{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+  @media (max-width:1100px){
+    .trust-row.has-milestone{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .trust-row.has-milestone .trust-item{ border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .trust-row.has-milestone .trust-item:nth-child(2n){ border-right:none; }
+    .trust-row.has-milestone .trust-milestone{ grid-column:1 / -1; border-right:none; border-bottom:none; }
+  }
+  @media (max-width:560px){
+    .trust-row.has-milestone{ grid-template-columns:minmax(0,1fr); }
+    .trust-row.has-milestone .trust-item{ border-right:none; }
+  }
+
   .course-card-tags{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .status-badge{
     display:inline-flex; align-items:center; gap:7px; align-self:flex-start;
@@ -896,7 +976,7 @@
   <!-- ============ TRUST STRIP ============ -->
   <div class="trust-strip">
     <div class="container">
-      <div class="trust-row reveal">
+      <div class="trust-row has-milestone reveal">
         <div class="trust-item">
           <svg class="num-mark" viewBox="0 0 34 34" fill="none"><path d="M4 14L17 7L30 14L17 21L4 14Z" stroke="#0078FF" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 17V24C9 24 12 27 17 27C22 27 25 24 25 24V17" stroke="#0078FF" stroke-width="2.2" stroke-linecap="round"/></svg>
           <div class="trust-title">Practical training</div>
@@ -917,9 +997,68 @@
           <div class="trust-title">Individuals &amp; organizations</div>
           <p>Training for career growth and for workforce development.</p>
         </div>
+        <!-- DATED MILESTONE (2026-10-26) — a one-time event, NOT a running total.
+             Source: Shanel's WhatsApp message of 2026-10-26. Do not change "13" to a
+             cumulative figure unless Shanel confirms the all-time count. To remove:
+             delete this item AND the "has-milestone" class on .trust-row above. -->
+        <div class="trust-item trust-milestone">
+          <svg class="num-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true" focusable="false"><circle cx="17" cy="14" r="8" stroke="#00933A" stroke-width="2.2"/><path d="M12.5 20.5L10 29L17 25.5L24 29L21.5 20.5" stroke="#00933A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.5 14L16 16.5L21 11.5" stroke="#00933A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="trust-title">13 new CVQ holders</div>
+          <p>Electrical Installation: 11 at Level 2 and 2 at Level 1, awarded through the Saint Lucia Council for TVET, October 2026.</p>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- ============ MILESTONE — 13 TRAINEES RECEIVED THEIR CVQ ============
+       Added 2026-10-26 from Shanel's WhatsApp messages (that day): 13 trainees received
+       their CVQ in Electrical Installation from the Saint Lucia Council for TVET.
+       Clarified by Shanel the same day: these 13 are from PREVIOUS cohorts, NOT the
+       batches now in session. 11 received Level 2 (earlier adult group); 2 received
+       Level 1 (NextGen Skills Foundation's Summer Skills Program, after a
+       re-assessment). So the "Currently Training" strip and badges below are still
+       accurate and stay as they are.
+       Deliberately NOT published: the re-assessment detail (it implies the two
+       students failed units), the words "vulnerable children" for the Level 1
+       students (they are minors), any pass rate, trainee names or photos (photos or
+       names of minors need written guardian/school consent first).
+       "13" is a one-time dated event, not a running total.
+       Shareable direct link: /shan-philltraining.html#milestone -->
+  <section class="milestone" id="milestone" aria-labelledby="milestone-title">
+    <div class="container">
+      <div class="milestone-inner reveal">
+        <svg class="milestone-confetti" viewBox="0 0 150 84" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="16" r="4" fill="#00933A" opacity=".55"/>
+          <circle cx="62" cy="10" r="3" fill="#0078FF" opacity=".5"/>
+          <circle cx="104" cy="22" r="4.5" fill="#F0A92E" opacity=".6"/>
+          <circle cx="132" cy="12" r="3" fill="#00933A" opacity=".5"/>
+          <rect x="38" y="30" width="9" height="4" rx="2" transform="rotate(-28 38 30)" fill="#F0A92E" opacity=".6"/>
+          <rect x="84" y="40" width="9" height="4" rx="2" transform="rotate(32 84 40)" fill="#0078FF" opacity=".5"/>
+          <rect x="120" y="48" width="9" height="4" rx="2" transform="rotate(-20 120 48)" fill="#00933A" opacity=".5"/>
+          <path d="M8 44c8-6 14 6 22 0" stroke="#0078FF" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+          <path d="M70 62c8-6 14 6 22 0" stroke="#F0A92E" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        </svg>
+        <div class="milestone-stat" aria-hidden="true">
+          <span class="milestone-num" data-count-to="13">13</span>
+          <span class="milestone-num-label">CVQ holders</span>
+        </div>
+        <div class="milestone-body">
+          <span class="milestone-label"><svg width="16" height="16" viewBox="0 0 34 34" fill="none" aria-hidden="true" focusable="false"><circle cx="17" cy="14" r="8" stroke="currentColor" stroke-width="3"/><path d="M12.5 20.5L10 29L17 25.5L24 29L21.5 20.5" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Milestone &middot; October 2026</span>
+          <h2 id="milestone-title">13 trainees have received their CVQ in Electrical Installation.</h2>
+          <p>As we continue to grow in our passion for providing practical training to individuals, we are truly proud to announce that on 26 October 2026, 13 trainees from earlier Shan-Phill Training cohorts received their CVQ in Electrical Installation from the Saint Lucia Council for Technical and Vocational Education and Training (SLCTVET).</p>
+          <ul class="milestone-split" aria-label="Breakdown by level">
+            <li><strong>11</strong> at Level 2 <span>from our adult group</span></li>
+            <li><strong>2</strong> at Level 1 <span>through NextGen Skills Foundation&rsquo;s Summer Skills Program</span></li>
+          </ul>
+          <p>Congratulations to every one of them on turning hard work into a recognized qualification.</p>
+          <div class="milestone-links">
+            <a class="card-link" href="#contact">Ask about the next intake <span class="arrow">&rarr;</span></a>
+            <a class="card-link" href="#school-partnerships">Schools and institutions: partner with us <span class="arrow">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ ACTIVE COHORTS — CURRENTLY TRAINING ============
        TEMPORARY status update, posted 2026-09-24 per Shanel's request.
@@ -1679,6 +1818,32 @@ document.addEventListener('DOMContentLoaded', function() {
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
   }
+
+  // Milestone count-up: 0 -> 13 once, when the banner scrolls into view.
+  // The final value is already in the HTML, so no-JS and reduced-motion
+  // visitors see "13" immediately. The animated number is aria-hidden; the
+  // headline carries the figure for screen readers.
+  (function milestoneCountUp(){
+    const numEl = document.querySelector('.milestone-num[data-count-to]');
+    if (!numEl || prefersReduced || !('IntersectionObserver' in window)) return;
+    const target = parseInt(numEl.getAttribute('data-count-to'), 10);
+    if (!target) return;
+    numEl.textContent = '0';
+    const ioNum = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        ioNum.unobserve(entry.target);
+        const startTime = performance.now();
+        const duration = 1400;
+        (function tick(now){
+          const t = Math.min((now - startTime) / duration, 1);
+          numEl.textContent = String(Math.round((1 - Math.pow(1 - t, 3)) * target));
+          if (t < 1) requestAnimationFrame(tick);
+        })(startTime);
+      });
+    }, { threshold: 0.4 });
+    ioNum.observe(numEl);
+  })();
 
 });
 </script>
