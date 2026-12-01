@@ -1062,7 +1062,7 @@
           <input type="hidden" name="_subject" value="New enquiry from NextGen Skills Foundation website">
 
           <div class="apply-step active" data-step="1">
-            <h3>I'm reaching out as a&hellip;</h3>
+            <h3 tabindex="-1">I'm reaching out as a&hellip;</h3>
             <div class="field" id="field-role">
               <label for="f-role">I am a</label>
               <select id="f-role" name="role" required aria-required="true">
@@ -1074,7 +1074,7 @@
                 <option>Volunteer</option>
                 <option>Other</option>
               </select>
-              <div class="field-error">Please select an option to continue.</div>
+              <div class="field-error" id="error-role">Please select an option to continue.</div>
             </div>
             <div class="apply-actions">
               <span></span>
@@ -1083,16 +1083,16 @@
           </div>
 
           <div class="apply-step" data-step="2">
-            <h3>Your details</h3>
+            <h3 tabindex="-1">Your details</h3>
             <div class="field" id="field-name">
               <label for="f-name">Full name</label>
               <input id="f-name" name="name" type="text" required placeholder="e.g. Jane Charles" autocomplete="name" maxlength="100" aria-required="true">
-              <div class="field-error">Please enter your full name.</div>
+              <div class="field-error" id="error-name">Please enter your full name.</div>
             </div>
             <div class="field" id="field-email">
               <label for="f-email">Email address</label>
               <input id="f-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" maxlength="254" aria-required="true">
-              <div class="field-error">Please enter a valid email address.</div>
+              <div class="field-error" id="error-email">Please enter a valid email address.</div>
             </div>
             <div class="field">
               <label for="f-org">Organization <span style="font-weight:400; color:var(--ink-soft);">(if applicable)</span></label>
@@ -1105,7 +1105,7 @@
           </div>
 
           <div class="apply-step" data-step="3">
-            <h3>Tell us more</h3>
+            <h3 tabindex="-1">Tell us more</h3>
             <div class="field">
               <label for="f-message">What would you like to share?</label>
               <textarea id="f-message" name="message" rows="4" placeholder="A few details about your interest, referral or inquiry" maxlength="2000"></textarea>
@@ -1152,6 +1152,7 @@
         <li><a href="mailto:nextgenskillsfoundation@gmail.com">Email us</a></li>
         <li><a href="shan-philltraining.html">Shan-Phill Training</a></li>
         <li><a href="/legal.html">Legal &amp; Privacy</a></li>
+        <li><a href="/legal.html#accessibility">Accessibility</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1226,6 +1227,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const dots = Array.from(document.querySelectorAll('.apply-dot'));
     const stepLabel = document.getElementById('stepCurrent');
     let current = 1;
+    let hasNavigated = false; // only move focus after the visitor has actually used Next/Back
 
     const roleEl = document.getElementById('f-role');
     const nameEl = document.getElementById('f-name');
@@ -1244,11 +1246,26 @@ document.addEventListener('DOMContentLoaded', function() {
       stepLabel.textContent = n;
       current = n;
       if (n === 3) buildSummary();
+      // Move focus to the new step's heading so keyboard and screen-reader users are not
+      // left on the button they just pressed (which is now hidden).
+      if (hasNavigated) {
+        const heading = steps.find(s => Number(s.dataset.step) === n).querySelector('h3');
+        if (heading) heading.focus();
+      }
     }
 
+    // Marks a field invalid visually AND programmatically. aria-describedby is added only while
+    // the field is invalid: hidden error text is still read by screen readers if it stays linked.
     function setInvalid(fieldId, invalid){
       const field = document.getElementById(fieldId);
-      if (field) field.classList.toggle('invalid', invalid);
+      if (!field) return;
+      field.classList.toggle('invalid', invalid);
+      const input = field.querySelector('input, select, textarea');
+      const err = field.querySelector('.field-error');
+      if (!input) return;
+      input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      if (invalid && err && err.id) input.setAttribute('aria-describedby', err.id);
+      else input.removeAttribute('aria-describedby');
     }
 
     function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
@@ -1256,6 +1273,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function validateStep1(){
       const ok = !!roleEl.value;
       setInvalid('field-role', !ok);
+      if (!ok) roleEl.focus();
       return ok;
     }
     function validateStep2(){
@@ -1263,6 +1281,8 @@ document.addEventListener('DOMContentLoaded', function() {
       const emailOk = validEmail(emailEl.value.trim());
       setInvalid('field-name', !nameOk);
       setInvalid('field-email', !emailOk);
+      // Send focus to the first invalid field so the error is announced.
+      if (!nameOk) nameEl.focus(); else if (!emailOk) emailEl.focus();
       return nameOk && emailOk;
     }
 
@@ -1286,11 +1306,12 @@ document.addEventListener('DOMContentLoaded', function() {
       btn.addEventListener('click', () => {
         if (current === 1 && !validateStep1()) return;
         if (current === 2 && !validateStep2()) return;
+        hasNavigated = true;
         showStep(Math.min(3, current + 1));
       });
     });
     form.querySelectorAll('[data-back]').forEach(btn => {
-      btn.addEventListener('click', () => showStep(Math.max(1, current - 1)));
+      btn.addEventListener('click', () => { hasNavigated = true; showStep(Math.max(1, current - 1)); });
     });
     [roleEl, nameEl, emailEl].forEach(el => {
       el.addEventListener('input', () => {
@@ -1301,9 +1322,14 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     form.addEventListener('submit', (e) => {
-      if (!validateStep1() || !validateStep2()) {
+      const ok1 = validateStep1();
+      const ok2 = ok1 ? validateStep2() : true;
+      if (!ok1 || !ok2) {
         e.preventDefault();
-        showStep(!validateStep1() ? 1 : 2);
+        hasNavigated = false;            // we focus the invalid field ourselves, not the heading
+        showStep(!ok1 ? 1 : 2);
+        const firstBad = form.querySelector('[aria-invalid="true"]');
+        if (firstBad) firstBad.focus();  // step is visible now, so focus can land
       }
     });
   })();
