@@ -490,7 +490,7 @@
   }
   .status-dot::after{
     content:""; position:absolute; inset:-5px; border-radius:50%; background:#C97C0A;
-    opacity:.35; animation:statusPulse 2s ease-out infinite;
+    opacity:.35; animation:statusPulse 2s ease-out 2; /* 2 pulses (4s) then stops: WCAG 2.2.2 */
   }
   @keyframes statusPulse{
     0%{ transform:scale(.6); opacity:.45; }
@@ -896,7 +896,7 @@
     border-top:1px solid var(--line);
   }
   .mobile-sticky-cta .btn{ width:100%; justify-content:center; }
-  @media (max-width:640px){ .mobile-sticky-cta{ display:block; } body{ padding-bottom:76px; } }
+  @media (max-width:640px){ .mobile-sticky-cta{ display:block; } body{ padding-bottom:76px; } html{ scroll-padding-bottom:96px; } /* keeps focused items from hiding behind the sticky bar (WCAG 2.4.11) */ }
 
   /* ---------- reveal on scroll ---------- */
   .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
@@ -1404,7 +1404,7 @@
             <h3 tabindex="-1">Which programme are you interested in?</h3>
             <div class="field" id="field-course">
               <label for="f-course">Programme</label>
-              <select id="f-course" name="course" required aria-required="true" aria-describedby="error-course">
+              <select id="f-course" name="course" required aria-required="true">
                 <option value="" disabled selected>Select a programme</option>
                 <optgroup label="CVQ &amp; Vocational Training">
                   <option>Electrical Installation (Level 1)</option>
@@ -1429,17 +1429,17 @@
             <h3 tabindex="-1">Your details</h3>
             <div class="field" id="field-name">
               <label for="f-name">Full name</label>
-              <input id="f-name" name="name" type="text" required aria-required="true" placeholder="e.g. Jane Charles" autocomplete="name" maxlength="100" aria-describedby="error-name">
+              <input id="f-name" name="name" type="text" required aria-required="true" placeholder="e.g. Jane Charles" autocomplete="name" maxlength="100">
               <div class="field-error" id="error-name" role="alert">Please enter your full name.</div>
             </div>
             <div class="field" id="field-email">
               <label for="f-email">Email address</label>
-              <input id="f-email" name="email" type="email" required aria-required="true" placeholder="e.g. jane@email.com" autocomplete="email" maxlength="254" aria-describedby="error-email">
+              <input id="f-email" name="email" type="email" required aria-required="true" placeholder="e.g. jane@email.com" autocomplete="email" maxlength="254">
               <div class="field-error" id="error-email" role="alert">Please enter a valid email address.</div>
             </div>
             <div class="field" id="field-phone">
               <label for="f-phone">Contact number</label>
-              <input id="f-phone" name="phone" type="tel" required aria-required="true" placeholder="e.g. +1 758 123 4567" autocomplete="tel" maxlength="30" aria-describedby="error-phone">
+              <input id="f-phone" name="phone" type="tel" required aria-required="true" placeholder="e.g. +1 758 123 4567" autocomplete="tel" maxlength="30">
               <div class="field-error" id="error-phone" role="alert">Please enter a contact number.</div>
             </div>
             <div class="field">
@@ -1497,6 +1497,7 @@
         <li><a href="https://wa.me/17587127876" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
         <li><a href="index.html">NextGen Skills Foundation</a></li>
         <li><a href="/legal.html">Legal &amp; Privacy</a></li>
+        <li><a href="/legal.html#accessibility">Accessibility</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1517,7 +1518,7 @@
   </div>
 </footer>
 
-<div class="mobile-sticky-cta">
+<div class="mobile-sticky-cta" role="region" aria-label="Quick contact">
   <a href="#contact" class="btn btn-primary">Ask About Upcoming Training</a>
 </div>
 
@@ -1687,7 +1688,13 @@ document.addEventListener('DOMContentLoaded', function() {
       const errorEl = document.getElementById(errorId);
       const input = field ? field.querySelector('input, select') : null;
       if (field) field.classList.toggle('invalid', invalid);
-      if (input) input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      if (input) {
+        input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        // Link the error text only while the field is invalid; hidden error text that stays
+        // linked is still read aloud on a perfectly valid field.
+        if (invalid) input.setAttribute('aria-describedby', errorId);
+        else input.removeAttribute('aria-describedby');
+      }
       if (errorEl && message) errorEl.textContent = message;
     }
 
