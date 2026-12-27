@@ -668,6 +668,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .section-alt{ background:var(--mist); }
 
   
+  .status-strip{ padding:48px 0 0; }
+  .status-strip-inner{
+    display:flex; align-items:flex-start; gap:18px;
+    background:var(--surface); border:1.5px solid #F0C177; border-left:5px solid #C97C0A;
+    border-radius:var(--radius-m); padding:24px 28px; box-shadow:var(--shadow);
+  }
+  .status-dot{
+    flex-shrink:0; width:10px; height:10px; border-radius:50%; background:#C97C0A;
+    margin-top:7px; position:relative;
+  }
+  .status-dot::after{
+    content:""; position:absolute; inset:-5px; border-radius:50%; background:#C97C0A;
+    opacity:.35; animation:statusPulse 2s ease-out 2; 
+  }
+  @keyframes statusPulse{
+    0%{ transform:scale(.6); opacity:.45; }
+    70%{ transform:scale(1.9); opacity:0; }
+    100%{ opacity:0; }
+  }
+  .status-label{
+    display:block; font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:#8A5A12; margin-bottom:6px;
+  }
+  .status-strip-inner p{ font-size:15px; color:var(--ink); line-height:1.6; margin:0 0 10px; }
+  .status-strip-inner a.card-link{
+    margin-top:auto; font-weight:600; font-size:14.5px; color:var(--accent-blue);
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  }
+  .status-strip-inner a.card-link .arrow{ transition:transform .2s var(--ease); }
+  .status-strip-inner a.card-link:hover .arrow{ transform:translateX(4px); }
+  html[data-theme="dark"] .status-strip-inner{ border-color:#5A3E14; border-left-color:#FFB74D; }
+  html[data-theme="dark"] .status-dot, html[data-theme="dark"] .status-dot::after{ background:#FFB74D; }
+  html[data-theme="dark"] .status-label{ color:#FFD08A; }
+  @media (max-width:560px){ .status-strip-inner{ padding:20px 20px; } }
+
   .milestone{ padding:48px 0 0; scroll-margin-top:88px; }
   .milestone-inner{
     position:relative; overflow:hidden;
@@ -763,7 +798,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .course-grid{
     display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
   }
-  .course-panel{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; margin-top:22px; }
+  .course-panel{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+  html:not(.tabs-ready) .course-panel{margin-top:22px;}
   .tabs-ready .course-panel:not(.active){display:none;}
   .cat-tabs{display:none;}
   .tabs-ready .cat-tabs{display:flex;}
@@ -1166,6 +1202,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <span class="milestone-label"><svg width="16" height="16" viewBox="0 0 34 34" fill="none" aria-hidden="true" focusable="false"><circle cx="17" cy="14" r="8" stroke="currentColor" stroke-width="3"/><path d="M12.5 20.5L10 29L17 25.5L24 29L21.5 20.5" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Milestone &middot; October 2026</span>
           <h2 id="milestone-title">13 trainees have received their CVQ in Electrical Installation.</h2>
           <p>As we continue to grow in our passion for providing practical training to individuals, we are truly proud to announce that on 26 October 2026, 13 trainees from earlier Shan-Phill Training cohorts received their CVQ in Electrical Installation from the Saint Lucia Council for Technical and Vocational Education and Training (SLCTVET).</p>
+          <ul class="milestone-split" aria-label="Breakdown by level">
+            <li><strong>11</strong> at Level 2</li>
+            <li><strong>2</strong> at Level 1</li>
+          </ul>
           <p>Congratulations to every one of them on turning hard work into a recognized qualification.</p>
           <div class="milestone-links">
             <a class="card-link" href="#contact">Ask about the next intake <span class="arrow">&rarr;</span></a>
@@ -1177,6 +1217,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </section>
 
   
+  <div class="status-strip">
+    <div class="container">
+      <div class="status-strip-inner reveal">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <span class="status-label">Training update &middot; September 2026</span>
+          <p>In September 2026, Shan-Phill Training was delivering CVQ Electrical Installation Level 1 at Corinth Secondary School, alongside adult groups undertaking Level 2 and Level 3.</p>
+          <a class="card-link" href="#contact">Ask about the next intake <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <section class="section" id="training">
     <div class="container">
       <div class="section-head reveal">
@@ -1195,6 +1248,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <article class="course-card">
           <div class="course-card-tags">
             <span class="course-type">CVQ &middot; Level 1</span>
+            <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>Currently Training</span>
           </div>
           <h3>Electrical Installation (Level 1)</h3>
           <p>Foundational, hands-on training in residential electrical installation practices.</p>
@@ -1204,6 +1258,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <article class="course-card">
           <div class="course-card-tags">
             <span class="course-type">CVQ &middot; Level 2</span>
+            <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>Currently Training</span>
           </div>
           <h3>Electrical Installation (Level 2)</h3>
           <p>Builds on Level 1 with more advanced installation skills and procedures.</p>
@@ -1213,6 +1268,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <article class="course-card">
           <div class="course-card-tags">
             <span class="course-type">CVQ &middot; Level 3</span>
+            <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>Currently Training</span>
           </div>
           <h3>Electrical Installation (Level 3)</h3>
           <p>The advanced tier of the pathway, building toward full trade competency.</p>
