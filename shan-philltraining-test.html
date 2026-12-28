@@ -6,7 +6,7 @@
 
 
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-/nulMAqlUYwv3dmHytTzvmBe5CKhsW2jExpAE6qhr58=' 'sha256-ZGAgOlQ+mkzKu8YeXVqoqgHqlhQWAkhhR7Q8OzDEDaA=' 'sha256-REMxkQpc8Hr7LUyKIepehszfcQk/7AAqbRVI97tHwaM=' 'sha256-lvuaOPwvUk+BGYGQf8p6Q9mzQu49M+iOXVcCBYe7YEE=' 'sha256-4/0bIFdmy+RyYAsgHd1xG1tsY5CDO8W6Zixy0AeD+lo=' https://cdn-cookieyes.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn-cookieyes.com; font-src 'self' data:; img-src 'self' data: https://cdn-cookieyes.com https://www.google-analytics.com; connect-src 'self' https://cdn-cookieyes.com https://log.cookieyes.com https://directory.cookieyes.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io;">
+      content="default-src 'self'; script-src 'self' 'sha256-/nulMAqlUYwv3dmHytTzvmBe5CKhsW2jExpAE6qhr58=' 'sha256-ZGAgOlQ+mkzKu8YeXVqoqgHqlhQWAkhhR7Q8OzDEDaA=' 'sha256-REMxkQpc8Hr7LUyKIepehszfcQk/7AAqbRVI97tHwaM=' 'sha256-lvuaOPwvUk+BGYGQf8p6Q9mzQu49M+iOXVcCBYe7YEE=' 'sha256-2dyLLlJF1xTkWIqpIndDw3FfOw42EWletJZFAO9O+8I=' https://cdn-cookieyes.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn-cookieyes.com; font-src 'self' data:; img-src 'self' data: https://cdn-cookieyes.com https://www.google-analytics.com; connect-src 'self' https://cdn-cookieyes.com https://log.cookieyes.com https://directory.cookieyes.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 
@@ -1001,6 +1001,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .privacy-notice h3,.contact-alternative h3,.enquiry-success h3{font-size:1.18rem; margin-bottom:10px;}
   .privacy-notice p,.contact-alternative p{font-size:.92rem; line-height:1.6;}
   .privacy-notice p+p{margin-top:12px;}
+  .privacy-notice-brief{margin:24px 0 20px;}
+  .privacy-notice-full{margin:24px 0 0;padding:0;}
+  .privacy-notice-full summary{padding:16px 20px;min-height:48px;cursor:pointer;color:var(--heading);font-weight:700;line-height:1.5;}
+  .privacy-notice-full summary::marker{color:var(--accent-blue);}
+  .privacy-notice-full summary:focus-visible{outline:3px solid var(--accent-blue);outline-offset:3px;border-radius:var(--radius-m);}
+  .privacy-notice-content{padding:0 20px 20px;}
+  @media(max-width:560px){.privacy-notice-full{padding:0!important;}.privacy-notice-full summary{padding:14px 16px;}.privacy-notice-content{padding:0 16px 16px;}}
+  @media(forced-colors:active){.privacy-notice-full summary:focus-visible{outline:3px solid Highlight;}}
   .privacy-notice a,.contact-alternative a:not(.btn){color:var(--accent-blue);text-decoration:underline;text-underline-offset:.15em;}
   .field{margin-bottom:20px;}
   .field label{display:block;font-size:.95rem;font-weight:600;color:var(--heading);margin-bottom:8px;}
@@ -1516,17 +1524,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
 
       <div class="apply-card">
-        <div id="enquiry-notice" class="privacy-notice">
-          <h3 id="enquiry-privacy-title">Your information</h3>
-          <p>Shan-Phill Training (Saint Lucia) uses the information you voluntarily provide to receive, manage and respond to your initial enquiry. Formspree processes the submission and delivers it to Shan-Phill Training's email account. Enquiry information may be accessed remotely from outside Saint Lucia to manage and respond to enquiries.</p>
-          <p>Only your email address is required for a reply; your name and programme interest are optional. Without an email address, use the separate WhatsApp option or call us. Enquiry information is not requested for marketing or formal enrolment; any further collection is handled separately with appropriate notice and lawful basis. Please provide only your own contact details. Do not include information about children or other people, confidential records, identification numbers, health or offence information.</p>
-          <p>We aim to retain enquiries only for as long as necessary to handle them or meet a lawful retention obligation. To withdraw consent or ask to access, correct or delete your information, contact <a href="mailto:shanphilltraining@gmail.com">shanphilltraining@gmail.com</a>. See our <a href="/legal.html">privacy policy</a> for further information.</p>
-        </div>
-
-        <form id="enquiryForm" action="https://formspree.io/f/xdekgqor" method="POST" aria-label="Shan-Phill Training email enquiry" aria-describedby="enquiry-privacy-title">
+        <form id="enquiryForm" action="https://formspree.io/f/xdekgqor" method="POST" aria-label="Shan-Phill Training email enquiry" aria-describedby="enquiry-privacy-brief">
           <input type="text" name="_gotcha" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
           <input type="hidden" name="_subject" value="New training enquiry from Shan-Phill Training website">
-          <input type="hidden" name="enquiry_notice_version" value="2026-12-27-v1">
+          <input type="hidden" name="enquiry_notice_version" value="2026-12-28-v2">
           <div class="field">
             <label for="f-name">Name <span class="field-optional">(optional)</span></label>
             <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100">
@@ -1553,6 +1554,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <option>School or institutional partnership</option>
             </select>
           </div>
+          <div class="privacy-notice privacy-notice-brief">
+            <h3 id="enquiry-privacy-title">Your information</h3>
+            <p id="enquiry-privacy-brief">Shan-Phill Training (Saint Lucia) uses your contact details to respond to your initial enquiry. Formspree processes the submission and delivers it to our email account. Enquiries may be accessed from outside Saint Lucia. Provide only your own contact details, not sensitive or third-party information.</p>
+            <p>You may withdraw consent or ask to access, correct or delete your information. <a href="#enquiry-privacy-summary">Read the full privacy notice below.</a></p>
+          </div>
           <div class="consent-row">
             <input id="f-consent" name="enquiry_consent" type="checkbox" value="I expressly consent to my enquiry information being used to respond to this enquiry" required>
             <label for="f-consent">I expressly consent to Shan-Phill Training using the information provided to receive and respond to my enquiry. <span class="field-required">(required)</span></label>
@@ -1567,6 +1573,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3 id="enquirySuccessTitle" tabindex="-1">Enquiry submitted</h3>
           <p>Thank you. Your enquiry has been accepted by our form service. Shan-Phill Training will follow up by email.</p>
         </div>
+
+        <details id="enquiry-notice" class="privacy-notice privacy-notice-full">
+          <summary id="enquiry-privacy-summary">Full privacy notice</summary>
+          <div class="privacy-notice-content">
+          <p>Shan-Phill Training (Saint Lucia) uses the information you voluntarily provide to receive, manage and respond to your initial enquiry. Formspree processes the submission and delivers it to Shan-Phill Training's email account. Enquiry information may be accessed remotely from outside Saint Lucia to manage and respond to enquiries.</p>
+          <p>Only your email address is required for a reply; your name and programme interest are optional. Without an email address, use the separate WhatsApp option or call us. Enquiry information is not requested for marketing or formal enrolment; any further collection is handled separately with appropriate notice and lawful basis. Please provide only your own contact details. Do not include information about children or other people, confidential records, identification numbers, health or offence information.</p>
+          <p>We aim to retain enquiries only for as long as necessary to handle them or meet a lawful retention obligation. To withdraw consent or ask to access, correct or delete your information, contact <a href="mailto:shanphilltraining@gmail.com">shanphilltraining@gmail.com</a>. See our <a href="/legal.html">privacy policy</a> for further information.</p>
+          </div>
+        </details>
 
         <div class="contact-alternative">
           <h3>Prefer WhatsApp?</h3>
@@ -1736,6 +1751,20 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
     document.documentElement.classList.add('tabs-ready');
+  })();
+
+  (function initPrivacyNotice(){
+    const notice = document.getElementById('enquiry-notice');
+    const summary = document.getElementById('enquiry-privacy-summary');
+    if (!notice || !summary) return;
+    document.querySelectorAll('a[href="#enquiry-privacy-summary"], a[href="#enquiry-notice"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        notice.open = true;
+        summary.focus({preventScroll:true});
+      });
+    });
+    if (location.hash === '#enquiry-notice' || location.hash === '#enquiry-privacy-summary') notice.open = true;
   })();
 
   (function initEnquiry(){
