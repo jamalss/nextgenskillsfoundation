@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Security headers (meta-tag equivalents; see also Cloudflare header setup for HSTS/X-Frame-Options at the HTTP layer) -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-mjJmSP8Dl82fB/4ZdhM65Qlc9W/0rwjph9juSmY5JKA=' 'sha256-ZGAgOlQ+mkzKu8YeXVqoqgHqlhQWAkhhR7Q8OzDEDaA=' 'sha256-CQXBYQlVrlLUOIiJn9QfISsI/YScjl9CAWsQetnDNkc=' 'sha256-ZRxdhld0ot0B2vZgPngPSu5y+KXuUNMrshQ5JjgWEso=' https://cdn-cookieyes.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn-cookieyes.com; font-src 'self'; img-src 'self' data: https://cdn-cookieyes.com https://www.google-analytics.com; connect-src 'self' https://cdn-cookieyes.com https://log.cookieyes.com https://directory.cookieyes.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- Theme detection — must run before first paint to avoid a light/dark flash -->
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('nextgen-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+(function () {
+  const id = 'G-ZE3Y5PNF5D';
+  let loaded = false;
+  let permitted = false;
+  window['ga-disable-' + id] = true;
+  function applyAnalyticsConsent(allowed) {
+    permitted = allowed === true && navigator.globalPrivacyControl !== true;
+    window['ga-disable-' + id] = !permitted;
+    if (!permitted) {
+      if (loaded && typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      }
+      return;
+    }
+    if (loaded) {
+      window.gtag('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      return;
+    }
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('js', new Date());
+    window.gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
+  }
+  document.addEventListener('cookieyes_banner_load', function (event) {
+    const detail = event.detail;
+    applyAnalyticsConsent(Boolean(detail && detail.isUserActionCompleted === true && detail.categories && detail.categories.analytics === true));
+  });
+  document.addEventListener('cookieyes_consent_update', function (event) {
+    const accepted = event.detail && event.detail.accepted;
+    applyAnalyticsConsent(Array.isArray(accepted) && accepted.includes('analytics'));
+  });
+})();
+</script>
+<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/673bb7370f4e8580c3bac36fbdfe6b97/script.js"></script>
+
+<title>Recognition &amp; Endorsements | NextGen Skills Foundation</title>
+<meta name="description" content="The government recognition letter and independent endorsement letters behind NextGen Skills Foundation and Shan-Phill Training, shown as public copies with accessible text.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nextgenskillsfoundation.com/endorsements.html">
+
+<!-- Theme color for mobile browser chrome -->
+<meta name="theme-color" content="#0A2A45" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B141F" media="(prefers-color-scheme: dark)">
+
+<!-- FAVICON SET — same set used across the site -->
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recognition &amp; Endorsements | NextGen Skills Foundation">
+<meta property="og:description" content="The government recognition letter and independent endorsement letters behind NextGen Skills Foundation and Shan-Phill Training, shown as public copies with accessible text.">
+<meta property="og:url" content="https://www.nextgenskillsfoundation.com/endorsements.html">
+<meta property="og:site_name" content="NextGen Skills Foundation">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nextgenskillsfoundation.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NextGen Skills Foundation — recognition and endorsements">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recognition &amp; Endorsements | NextGen Skills Foundation">
+<meta name="twitter:description" content="The government recognition letter and independent endorsement letters behind NextGen Skills Foundation and Shan-Phill Training, shown as public copies with accessible text.">
+<meta name="twitter:image" content="https://www.nextgenskillsfoundation.com/assets/og-image.jpg">
+
+<link rel="stylesheet" href="assets/endorsements/public/fonts/fonts.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nextgenskillsfoundation.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Recognition & Endorsements", "item": "https://www.nextgenskillsfoundation.com/endorsements.html" }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    /* NextGen brand — sampled from the foundation's own logo */
+    --navy:#0A2A45;
+    --navy-2:#0F3459;
+    --blue:#1470B8;
+    --blue-deep:#0D5690;
+    --green:#04BF46;
+    --green-deep:#027A2E; /* darkened from #039636 for 4.5:1 text contrast on light surfaces */
+    --ink:#16202B;
+    --ink-soft:#4B5866;
+    --paper:#FBFCFD;
+    --mist:#EEF4F0;
+    --line:#DFE7E2;
+    --white:#FFFFFF;
+    --heading:#0A2A45;
+    --surface:#FFFFFF;
+    --header-bg: rgba(251,252,253,0.9);
+    --accent-blue:var(--blue-deep);
+    --accent-green:var(--green-deep);
+    --radius-s:10px;
+    --radius-m:16px;
+    --radius-l:28px;
+    --max:1180px;
+    --shadow: 0 20px 50px -25px rgba(10,42,69,0.35);
+    --ease: cubic-bezier(.22,.61,.36,1);
+    --star-color:#027A2E;
+    color-scheme: light;
+  }
+
+  /* ---------- Dark theme ---------- */
+  html[data-theme="dark"]{
+    --ink:#DDE6EE;
+    --ink-soft:#93A2B0;
+    --paper:#0B141F;
+    --mist:#111C29;
+    --line:#233240;
+    --white:#152230;
+    --heading:#F1F6FB;
+    --surface:#152230;
+    --header-bg: rgba(11,20,31,0.86);
+    --shadow: 0 20px 50px -25px rgba(0,0,0,0.55);
+    --star-color:#3EE377;
+    --accent-blue:#6BB2FF;
+    --accent-green:#4FD98A;
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] body{ background:var(--paper); }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; overflow-x:hidden; max-width:100%;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.15;
+    margin:0;
+    color:var(--heading);
+    letter-spacing:-0.01em;
+  }
+  p{margin:0; line-height:1.65; color:var(--ink-soft);}
+  .container{max-width:var(--max); margin:0 auto; padding:0 24px;}
+  section{position:relative;}
+
+  .skip-link{
+    position:absolute; top:-100%; left:1rem; background:var(--navy); color:#fff;
+    padding:0.65rem 1.1rem; border-radius:0 0 8px 8px; z-index:9999; font-weight:600;
+    text-decoration:none; transition:top .2s var(--ease);
+  }
+  .skip-link:focus{ top:0; }
+
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:3px solid var(--accent-blue);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .page-hero a:focus-visible{ outline-color:#BFE6CB; }
+  footer a:focus-visible{ outline-color:#B9C7D9; }
+  .skip-link:focus-visible{ outline-color:#fff; }
+  #main{ scroll-margin-top:90px; }
+  :focus-visible{ scroll-margin-top:90px; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; border-radius:100px; font-weight:600; font-size:15.5px;
+    text-decoration:none; border:2px solid transparent; cursor:pointer;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    max-width:100%;
+  }
+  .btn-primary{ background:var(--green-deep); color:#fff; box-shadow:0 14px 30px -12px rgba(3,150,54,.5);}
+  .btn-primary:hover{ background:#015C22; transform:translateY(-2px); box-shadow:0 18px 34px -12px rgba(1,92,34,.55);}
+  .btn-outline-navy{ border-color:var(--heading); color:var(--heading); }
+  .btn-outline-navy:hover{ background:var(--navy); color:#fff; transform:translateY(-2px);}
+  .btn-sm{ padding:11px 20px; font-size:14px; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:13.5px; font-weight:600; color:var(--accent-blue); margin-bottom:14px; letter-spacing:0.01em;
+  }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--green); display:inline-block; border-radius:2px; }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    border-bottom:1px solid var(--line);
+  }
+  /* The blur/background live on a pseudo-element instead of on header itself.
+     backdrop-filter (like transform/filter/will-change) creates a new CSS
+     containing block on whatever element it's applied to. header is an
+     ancestor of nav.main-nav, which uses position:fixed to slide in as the
+     mobile menu — with backdrop-filter on header, "fixed" was resolving
+     against header's box instead of the viewport, so the mobile dropdown
+     opened in the wrong place / was clipped. Moving the filter to ::before
+     keeps the exact same glass-blur look but removes header from the
+     containing-block chain, so position:fixed on the mobile nav behaves
+     correctly again. */
+  header::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background:var(--header-bg);
+    backdrop-filter:saturate(180%) blur(14px);
+  }
+  .nav-wrap{ display:flex; align-items:center; justify-content:space-between; padding:12px 24px; max-width:var(--max); margin:0 auto; }
+  .logo-link{ display:flex; align-items:center; }
+  .logo-link img{ height:42px; width:auto; }
+  nav.main-nav{ display:flex; align-items:center; gap:30px; }
+  nav.main-nav a{ font-size:15px; font-weight:600; text-decoration:none; color:var(--ink); position:relative; padding:4px 0; }
+  nav.main-nav a::after{ content:""; position:absolute; left:0; bottom:-3px; width:0; height:2px; background:var(--green); transition:width .25s var(--ease); }
+  nav.main-nav a:hover::after{ width:100%; }
+  nav.main-nav a.current::after{ width:100%; }
+  .nav-actions{ display:flex; align-items:center; gap:14px; }
+  .theme-toggle{
+    display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px;
+    border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--heading);
+    cursor:pointer; transition:background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+  }
+  .theme-toggle:hover{ transform:translateY(-1px); border-color:var(--blue); }
+  .theme-toggle .icon-moon{ display:none; }
+  html[data-theme="dark"] .theme-toggle .icon-sun{ display:none; }
+  html[data-theme="dark"] .theme-toggle .icon-moon{ display:block; }
+  .menu-toggle{ display:none; background:none; border:none; cursor:pointer; padding:8px; }
+  .menu-toggle span{ display:block; width:24px; height:2px; background:var(--heading); margin:5px 0; border-radius:2px; transition:transform .25s var(--ease), opacity .25s var(--ease);}
+
+  @media (max-width: 940px){
+    nav.main-nav{
+      position:fixed; inset:66px 0 0 0; background:var(--paper);
+      flex-direction:column; align-items:flex-start; padding:26px 28px; gap:6px;
+      transform:translateY(-8px); opacity:0; visibility:hidden;
+      transition:opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+      overflow-y:auto;
+    }
+    nav.main-nav.open{ opacity:1; visibility:visible; transform:translateY(0); }
+    nav.main-nav a{ width:100%; padding:14px 0; border-bottom:1px solid var(--line); font-size:17px; }
+    .nav-actions .btn-primary-desktop{ display:none; }
+    .menu-toggle{ display:block; }
+  }
+
+  @media (max-width:940px){
+    html:not(.menu-ready) header{ position:relative; }
+    html:not(.menu-ready) .nav-wrap{ flex-wrap:wrap; gap:10px; }
+    html:not(.menu-ready) nav.main-nav{ position:static; inset:auto; opacity:1; visibility:visible; transform:none; flex-basis:100%; padding:0; overflow:visible; }
+    html:not(.menu-ready) .menu-toggle{ display:none; }
+  }
+
+  /* ---------- Page hero ---------- */
+  .page-hero{
+    background:linear-gradient(160deg, var(--navy), var(--navy-2));
+    color:#fff; padding:64px 24px 56px; text-align:center;
+  }
+  .page-hero .eyebrow{ justify-content:center; color:#BFE6CB; }
+  .page-hero .eyebrow::before{ background:var(--green); }
+  .page-hero h1{ color:#fff; font-size:clamp(2rem,4.2vw,2.8rem); max-width:22ch; margin:0 auto; }
+  .page-hero p{ color:#DCEAE0; font-size:17px; max-width:58ch; margin:18px auto 0; }
+  .back-home{ display:flex; align-items:center; gap:8px; color:#BFE6CB; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:22px; width:fit-content; }
+  .back-home:hover{ color:#fff; }
+
+  /* ---------- Section spacing ---------- */
+  .section{ padding:88px 0; }
+  .section-alt{ background:var(--mist); }
+
+  /* ---------- Jump nav ---------- */
+  .jump-nav{ display:flex; flex-wrap:wrap; gap:10px; margin-top:32px; }
+  .jump-chip{
+    display:inline-flex; align-items:center; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25);
+    color:#fff; font-size:13.5px; font-weight:600; padding:9px 16px; border-radius:100px; text-decoration:none;
+    transition:background .2s var(--ease), border-color .2s var(--ease);
+  }
+  .jump-chip:hover{ background:rgba(255,255,255,.18); border-color:#fff; }
+
+  /* ---------- Gov recognition block ---------- */
+  .gov-block{
+    background:var(--surface); border:1.5px solid var(--green); border-radius:var(--radius-l);
+    padding:44px; box-shadow:var(--shadow); scroll-margin-top:90px; margin-bottom:56px;
+    display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;
+  }
+  .gov-block .gb-icon{
+    width:56px; height:56px; border-radius:14px; background:rgba(4,191,70,.12);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+  }
+  .gov-block h2{ font-size:24px; margin-bottom:14px; }
+  .gov-block p{ font-size:15.5px; }
+  .gov-block .facts{ list-style:none; margin:20px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .gov-block .facts li{ font-size:14px; color:var(--ink-soft); display:flex; gap:8px; }
+  .gov-block .facts strong{ color:var(--heading); }
+  .letter-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-top:24px; }
+
+  /* ---------- Letter cards ---------- */
+  .letter-grid{ display:flex; flex-direction:column; gap:40px; }
+  .letter-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-l);
+    padding:40px; box-shadow:var(--shadow); scroll-margin-top:90px;
+    display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;
+  }
+  .letter-card:nth-child(even) .letter-media{ order:2; }
+  .letter-org{ font-size:14.5px; font-weight:700; color:var(--heading); }
+  .letter-card h3{ font-size:22px; margin:8px 0 16px; }
+  .letter-quote{ font-size:16px; color:var(--ink); font-style:italic; line-height:1.65; }
+  .letter-signer{ font-size:13.5px; color:var(--ink-soft); margin-top:14px; }
+  .letter-media a{ display:block; border-radius:var(--radius-m); overflow:hidden; border:1px solid var(--line); background:var(--mist); }
+  .letter-media img{ width:100%; height:auto; display:block; }
+  .letter-actions{ display:flex; gap:20px; flex-wrap:wrap; margin-top:22px; }
+  .letter-link{
+    display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700;
+    color:var(--accent-blue); text-decoration:none; min-height:24px;
+  }
+  .letter-link:hover{ text-decoration:underline; }
+  .document-text{ margin-top:12px; min-width:0; }
+  .document-text summary{ color:var(--accent-blue); font-size:13.5px; font-weight:700; cursor:pointer; min-height:24px; width:fit-content; max-width:100%; }
+  .document-text summary:hover{ text-decoration:underline; }
+  .document-transcript{ margin-top:12px; overflow-wrap:anywhere; }
+  .document-transcript p, .document-transcript li{ font-size:14px; line-height:1.65; color:var(--ink); }
+  .document-transcript p+p, .document-transcript p+ul, .document-transcript ul+p{ margin-top:12px; }
+  .document-transcript ul{ padding-left:22px; }
+  .document-transcript .transcript-note{ font-size:13px; color:var(--ink-soft); }
+  .gov-block > *, .letter-card > *, .cred-grid > *{ min-width:0; }
+  .footer-col .contact-item{ overflow-wrap:anywhere; }
+
+
+  @media (max-width:900px){
+    .gov-block, .letter-card{ grid-template-columns:1fr; gap:28px; padding:30px 26px; }
+    .letter-card:nth-child(even) .letter-media{ order:0; }
+  }
+  @media (max-width:480px){
+    .gov-block, .letter-card{ padding:24px 20px; }
+  }
+
+  /* ---------- Accreditation / certification cards ---------- */
+  .cred-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:32px; align-items:start; }
+  .cred-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-l);
+    padding:36px; box-shadow:var(--shadow); scroll-margin-top:90px;
+  }
+  .cred-card .gb-icon{
+    width:56px; height:56px; border-radius:14px; background:rgba(4,191,70,.12);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .cred-card h3{ font-size:20px; margin:0 0 12px; }
+  .cred-card p{ font-size:14.5px; }
+  .cred-card .facts{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .cred-card .facts li{ font-size:13.5px; color:var(--ink-soft); display:flex; gap:8px; }
+  .cred-card .facts strong{ color:var(--heading); }
+  .cred-media{ margin-top:22px; max-width:220px; }
+  .cred-media a{ display:block; border-radius:var(--radius-m); overflow:hidden; border:1px solid var(--line); background:var(--mist); }
+  .cred-media img{ width:100%; height:auto; display:block; }
+  @media (max-width:760px){
+    .cred-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:480px){
+    .cred-card{ padding:24px 20px; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer{ background:#071B2E; color:#B9C7D9; padding:72px 0 28px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:48px; }
+  .footer-logo img{ height:60px; width:auto; aspect-ratio:461/180; margin-bottom:18px; }
+  .footer-col h3{ color:#fff; font-size:14px; letter-spacing:.02em; margin-bottom:18px; font-family:'Inter',sans-serif; font-weight:700;}
+  .footer-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .footer-col a{ color:#B9C7D9; text-decoration:none; font-size:14.5px; }
+  .footer-col a:hover{ color:#fff; }
+  .contact-item{ display:flex; align-items:center; gap:10px; color:#B9C7D9; font-size:14.5px; }
+  .contact-item svg{ flex-shrink:0; }
+  a.contact-item:hover{ color:#fff; }
+  a.contact-item:hover svg{ opacity:.85; }
+  .footer-desc{ font-size:14.5px; line-height:1.7; max-width:36ch; color:#93A5BB;}
+  .footer-bottom{ margin-top:56px; padding-top:26px; border-top:1px solid rgba(255,255,255,.1); display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:13.5px; color:#7C90A8; }
+  @media (max-width:860px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .footer-grid{ grid-template-columns:minmax(0,1fr); } }
+  .footer-grid > *{ min-width:0; }
+  .footer-desc{ overflow-wrap:anywhere; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:1; transform:none; }
+  @keyframes endorsement-reveal{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;} }
+  .reveal.is-visible:not(:focus-within){ animation:endorsement-reveal .7s var(--ease) both; }
+  .reveal:focus-within{ opacity:1; transform:none; animation:none; }
+
+  @media (max-width:860px){
+    .section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo-link" aria-label="NextGen Skills Foundation home">
+      <picture>
+        <source srcset="assets/logo-header.webp" type="image/webp">
+        <img src="assets/logo-header.png" width="381" height="126" loading="eager" decoding="async" alt="NextGen Skills Foundation logo">
+      </picture>
+    </a>
+    <nav class="main-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#programme">Our Work</a>
+      <a href="index.html#impact">Impact</a>
+      <a href="index.html#testimonials">Testimonials</a>
+      <a href="index.html#endorsements" class="current">Recognition</a>
+      <a href="index.html#get-involved">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="index.html#get-involved" class="btn btn-primary btn-sm btn-primary-desktop">Get Involved</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="4.2" y1="19.8" x2="6" y2="18"/><line x1="18" y1="6" x2="19.8" y2="4.2"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.7 14.8A8.6 8.6 0 0 1 9.2 3.3a8.8 8.8 0 1 0 11.5 11.5Z"/></svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" role="main" tabindex="-1">
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="container" style="max-width:820px;">
+      <a href="index.html" class="back-home">&larr; Back to NextGen Skills Foundation</a>
+      <div class="eyebrow">Recognition &amp; endorsements</div>
+      <h1>Every letter, in full.</h1>
+      <p>NextGen Skills Foundation is a Department-recognized NGO, and our sole training delivery partner, Shan-Phill Training, is independently endorsed by the organizations below. This page holds the government recognition letter and every endorsement letter referenced on the homepage &mdash; each shown here as a public copy, with handwritten signatures obscured where present. Read the text of each document or download its public copy. Some nonessential correspondence details are omitted from the text versions.</p>
+      <nav class="jump-nav" aria-label="Jump to a letter">
+        <a class="jump-chip" href="#recognition-letter">Ministry of Labour</a>
+        <a class="jump-chip" href="#slaspa">SLASPA</a>
+        <a class="jump-chip" href="#kfc">KFC Saint Lucia</a>
+        <a class="jump-chip" href="#seeds">SEEDS / Ubuntu Movement</a>
+        <a class="jump-chip" href="#nca">National Conservation Authority</a>
+        <a class="jump-chip" href="#kickstart">Kick Start Riding &amp; Driving School</a>
+        <a class="jump-chip" href="#slisba">SLISBA</a>
+        <a class="jump-chip" href="#new-beginnings">New Beginnings Transit Home</a>
+        <a class="jump-chip" href="#accreditation">Accreditation &amp; Certification</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ GOVERNMENT RECOGNITION ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="gov-block reveal" id="recognition-letter">
+        <div>
+          <div class="gb-icon">
+            <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L21 7V13C21 18 17.5 21.7 13 23C8.5 21.7 5 18 5 13V7L13 3Z" stroke="#04BF46" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 13L12 15.5L17 10" stroke="#04BF46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>Recognized by the Government of Saint Lucia</h2>
+          <p>NextGen Skills Foundation is formally recognized by the Ministry of Equity, Social Justice, Gender, Older Persons, Labour, Cooperatives and Consumer Affairs as a legitimate organization operating in compliance with the Non-Governmental Organizations Act.</p>
+          <ul class="facts">
+            <li><strong>Issued by:</strong> Permanent Secretary, Ministry of Labour</li>
+            <li><strong>Subject:</strong> Recognition as a legitimate organization</li>
+            <li><strong>Date:</strong> 24 July 2026</li>
+            <li><strong>Addressed to:</strong> Sandals Foundation, Jamaica</li>
+          </ul>
+          <div class="letter-actions">
+            <a class="letter-link" href="assets/endorsements/public/recognition-letter-public.pdf" download aria-label="Download public PDF: Ministry recognition letter">Download public PDF &#8595;</a>
+          </div>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: Ministry recognition letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>Government of Saint Lucia. Ministry of Equity, Social Justice, Gender, Older Persons, Labor, Cooperatives and Consumer Affairs. Department of Equity, Social Justice, Gender, Older Persons.</p>
+                <p>Addressed to Sandals Foundation, Jamaica. Date: 24 July, 2026. Correspondence on this subject should be addressed to the Permanent Secretary.</p>
+                <p>Dear Sir/Madam,</p>
+                <p>RE: RECOGNITION OF NextGen Skills Foundation</p>
+                <p>This letter serves to inform that the NextGen Skills Foundation is recognized by the Department of Equity, Social Justice, Gender and Older Persons as a legitimate organization. Recognition of the organization means it is operating in compliance with the provisions of the Non-Governmental Organizations Act.</p>
+                <p>Organizations which are recognized by the Department are encouraged to implement programmes which foster social protection and community development. As such the Department has no objection to the NextGen Skills Foundation engaging donor agencies to secure resources to achieve its mandate.</p>
+                <p>The Department would therefore be grateful for any assistance provided to the organization. Thanking you in advance for your kind cooperation on this matter.</p>
+                <p>Yours Sincerely,</p>
+                <p>Dr. Charmaine H. Emmanuel, Permanent Secretary. [Handwritten signature withheld.] Department administration stamp: 24 July 2026.</p>
+              </div>
+            </details>
+        </div>
+        <div class="letter-media">
+          <a href="assets/endorsements/public/recognition-letter-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the Ministry of Labour recognition letter at full size (opens in a new tab)">
+            <img src="assets/endorsements/public/recognition-letter-public.png" alt="Letter of recognition issued to NextGen Skills Foundation by the Permanent Secretary, Ministry of Equity, Social Justice, Gender, Older Persons, Labour, Cooperatives and Consumer Affairs" width="1081" height="1400" loading="eager" decoding="async">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENDORSEMENT LETTERS ============ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal" style="max-width:660px; margin-bottom:48px;">
+        <div class="eyebrow">Independent endorsements</div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.1rem);">From the organizations Shan-Phill Training has worked with.</h2>
+      </div>
+
+      <div class="letter-grid">
+
+        <article class="letter-card reveal" id="slaspa">
+          <div>
+            <div class="letter-org">SLASPA &mdash; Saint Lucia Air &amp; Sea Ports Authority</div>
+            <h3>Irene St. Croix &middot; Senior Manager, Human Resource</h3>
+            <p class="letter-quote">&ldquo;Facilitated by Shan-Phil Training Institute, a professional and success driven organization&hellip; we can, therefore, comfortably recommend their business as an excellent provider of the aforementioned services.&rdquo;</p>
+            <div class="letter-actions">
+              <a class="letter-link" href="assets/endorsements/public/slaspa-public.pdf" download aria-label="Download public PDF: SLASPA recommendation letter">Download public PDF &#8595;</a>
+            </div>
+            <p class="letter-signer">29 April 2024</p>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: SLASPA recommendation letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>Saint Lucia Air and Sea Ports Authority (SLASPA). Complementing Your Every Move. Monday, April 29, 2024.</p>
+                <p>TO WHOM IT MAY CONCERN</p>
+                <p>The Saint Lucia Air and Sea Ports Authority (SLASPA) held a retreat for employees of the Engineering Department in February, 2024. The retreat was facilitated by Shan-Phil Training Institute, a professional and success driven organization, dynamic experts, objective driven and the ability to foster collaborative learning. The areas of focus were:</p>
+                <ul><li>Conflict Resolution/Management</li><li>Emotional Intelligence</li><li>Team Building</li><li>Relationship Management + Building Trust</li><li>Effective Communication</li><li>Customer Service / Stakeholder Management</li><li>Maintaining proper Work/Life Balance</li><li>Accountability</li><li>Crisis Management</li><li>Setting and Meeting Goals</li><li>Time management</li><li>Priority Management</li></ul>
+                <p>From the outset, it was evident that they had meticulously prepared for the retreat, tailoring the training content to meet the specific needs and challenges faced by our team. Their ability to engage participants and foster a collaborative learning environment was truly impressive, and their enthusiasm for the areas of focus was contagious.</p>
+                <p>Furthermore, the approachable demeanor and open communication style created a supportive and inclusive atmosphere, encouraging participants to ask questions, share ideas, and collaborate with their colleagues. The feedback received from the team has been overwhelmingly positive, with many expressing gratitude for the valuable skills and techniques they acquired during the retreat.</p>
+                <p>We can therefore, comfortably recommend their business as an excellent provider of the aforementioned services.</p>
+                <p>Sincerely, Irene St. Croix (Mrs.), Senior Manager – Human Resource. [Handwritten signature withheld.]</p>
+              </div>
+            </details>
+          </div>
+          <div class="letter-media">
+            <a href="assets/endorsements/public/slaspa-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the SLASPA letter of recommendation at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/slaspa-public.png" alt="Letter of recommendation for Shan-Phill Training from SLASPA, signed by Irene St. Croix" width="850" height="1400" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="letter-card reveal" id="kfc">
+          <div>
+            <div class="letter-org">Real Foods Inc. (KFC Saint Lucia)</div>
+            <h3>Sophia Jardine-Frederick &middot; Human Resources Manager</h3>
+            <p class="letter-quote">&ldquo;She consistently delivered high-quality sessions, ensuring that participants gained valuable knowledge and skills&hellip; I highly recommend Shan Phill training.&rdquo;</p>
+            <div class="letter-actions">
+              <a class="letter-link" href="assets/endorsements/public/kfc-public.pdf" download aria-label="Download public PDF: Real Foods Inc. (KFC Saint Lucia) recommendation letter">Download public PDF &#8595;</a>
+            </div>
+            <p class="letter-signer">26 April 2024</p>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: Real Foods Inc. (KFC Saint Lucia) recommendation letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>Real Foods Inc. April 26, 2024.</p>
+                <p>To Whom It May Concern,</p>
+                <p>Re: Recommendation Letter for the facilitator of Shan-Phil Training</p>
+                <p>The Facilitator of Shan-Phill Training conducted a seven-week customer service training with our Front-Line staff from October to November 2023. I can personally vouch for her exceptional skills and dedication.</p>
+                <p>Mrs. Phillip is well-versed in all the proper procedures for conducting training sessions. She had a thorough understanding of the duties associated with the role of Customer service and tailored her training to suit our organization’s needs. She consistently delivered high-quality sessions, ensuring that participants gained valuable knowledge and skills. She adapted her training methods to suit the different audiences.</p>
+                <p>Mrs. Phillip actively sought feedback from participants and made necessary adjustments to enhance the effectiveness of her training programs.</p>
+                <p>I highly recommend Shan Phill training. If you have any further questions or need additional information, please feel free to reach out to me.</p>
+                <p>Sincerely, Sophia Jardine-Frederick, Human Resources Manager. [Handwritten signature withheld.]</p>
+              </div>
+            </details>
+          </div>
+          <div class="letter-media">
+            <a href="assets/endorsements/public/kfc-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the KFC letter of recommendation at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/kfc-public.png" alt="Letter of recommendation for Shan-Phill Training from Real Foods Inc. (KFC Saint Lucia), signed by Sophia Jardine-Frederick" width="989" height="1400" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="letter-card reveal" id="seeds">
+          <div>
+            <div class="letter-org">SEEDS Resource Center &middot; The Ubuntu Movement</div>
+            <h3>Snard CJ Alexander &middot; Program Coordinator</h3>
+            <p class="letter-quote">&ldquo;Her depth of knowledge on the subject matter, coupled with her dynamic presentation style, captivated our audience, and left a lasting impression on all our participants.&rdquo;</p>
+            <div class="letter-actions">
+              <a class="letter-link" href="assets/endorsements/public/seeds-public.pdf" download aria-label="Download public PDF: SEEDS Resource Center / Ubuntu Movement recommendation letter">Download public PDF &#8595;</a>
+            </div>
+            <p class="letter-signer">14 February 2024</p>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: SEEDS Resource Center / Ubuntu Movement recommendation letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>The Ubuntu Movement. SEEDS Resource Center, Beanfield, Vieux Fort, Saint Lucia. February 14, 2024.</p>
+                <p>To Whom It May Concern,</p>
+                <p>I am writing to highly recommend Shaniel Phillip as a trainer for any business or personal development programs. As the Program Coordinator at the SEEDS Resource Center in Beanfield, Vieux Fort, Saint Lucia, I have had the privilege of working closely with Shaniel during her session on Networking as part of our career launchpad workshop hosted at our center.</p>
+                <p>Mrs. Phillip’s expertise in networking and her ability to deliver engaging and informative presentations were evident throughout her session. Her depth of knowledge on the subject matter, coupled with her dynamic presentation style, captivated our audience, and left a lasting impression on all our participants. Mrs. Phillips demonstrated professionalism, enthusiasm, and a genuine commitment to empowering community members with practical knowledge and strategies for effective networking to gain employment.</p>
+                <p>Moreover, Mrs. Phillip’s approachable demeanor and willingness to engage with participants on an individual level further enhanced the overall learning experience. Her ability to tailor her content to meet the specific needs and interests of our diverse audience was commendable and greatly appreciated by all attendees.</p>
+                <p>Having witnessed Mrs. Phillip’s exemplary performance firsthand, I have full confidence in her ability to deliver impactful programs that will inspire, educate, and motivate your audience. Her passion for helping others succeed in their personal and business life is truly commendable, and I have no doubt that she will make a valuable contribution to any event or workshop she is invited to speak at. Please feel free to contact me if you require any further information or clarification regarding Mrs. Phillip’s qualifications as a trainer.</p>
+                <p>Sincerely, Snard CJ Alexander, Program Coordinator, SEEDS Resource Center, Beanfield, Vieux Fort, Saint Lucia. [Ubuntu Movement logo.]</p>
+              </div>
+            </details>
+          </div>
+          <div class="letter-media">
+            <a href="assets/endorsements/public/seeds-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the SEEDS letter of recommendation at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/seeds-public.png" alt="Letter of recommendation for Shan-Phill Training from SEEDS Resource Center / The Ubuntu Movement, signed by Snard CJ Alexander" width="1081" height="1400" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="letter-card reveal" id="nca">
+          <div>
+            <div class="letter-org">National Conservation Authority</div>
+            <h3>James Perineau &middot; General Manager</h3>
+            <p class="letter-quote">&ldquo;I have personally witnessed the impact of Shan-Phill Training programs on employees in my organization&hellip; their professionalism, integrity, and passion for empowering others through education are truly commendable.&rdquo;</p>
+            <div class="letter-actions">
+              <a class="letter-link" href="assets/endorsements/public/nca-public.pdf" download aria-label="Download public PDF: National Conservation Authority recommendation letter">Download public PDF &#8595;</a>
+            </div>
+            <p class="letter-signer">14 February 2024</p>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: National Conservation Authority recommendation letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>National Conservation Authority, Agency of Ministry of Tourism, Investment, Creative Industries, Culture and Information. Help Protect Our Environment. February 14, 2024.</p>
+                <p>To Whom It May Concern</p>
+                <p>Reference: Shan-Phill Training</p>
+                <p>I am delighted to recommend Shan-Phill Training as an exceptional choice for your training needs. Having worked closely with this service provider, I can attest to their professionalism, expertise, and dedication to delivering high-quality training services.</p>
+                <p>Shan-Phill Training excels in designing and executing tailored training programs that are not only comprehensive but also highly effective in achieving desired learning outcomes. Their team of experienced trainers possess a deep understanding of the subject matter and utilizes methods to engage participants and facilitate meaningful learning experiences.</p>
+                <p>I have personally witnessed the impact of Shan-Phill Training programs on employees in my organization. Participants consistently express satisfaction with the quality of instruction, relevance of the content, and the practical applicability of the skills acquired. Furthermore, Shan-Phill Training is proficient at adapting their programs to meet the specific needs of a diversity of clients. Their professionalism, integrity, and passion for empowering others through education are truly commendable.</p>
+                <p>I therefore, strongly recommend Shan-Phill Training without reservations. Their proven track record of delivering exceptional training services makes them an invaluable partner for any organization seeking to enhance the skills and capabilities of their workforce.</p>
+                <p>Regards, James Perineau, General Manager, National Conservation Authority. [Handwritten signature withheld.]</p>
+              </div>
+            </details>
+          </div>
+          <div class="letter-media">
+            <a href="assets/endorsements/public/nca-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the National Conservation Authority letter of recommendation at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/nca-public.png" alt="Letter of recommendation for Shan-Phill Training from the National Conservation Authority, signed by James Perineau" width="989" height="1400" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="letter-card reveal" id="kickstart">
+          <div>
+            <div class="letter-org">Kick Start Riding &amp; Driving School</div>
+            <h3>Avellina Stacy Nelson &middot; Owner/Director</h3>
+            <p class="letter-quote">&ldquo;She was able to turn the jargon into relatable scenarios specific to our line of work, which effectively engaged our staff, encouraged active participation and fostered enthusiasm for the subject matter.&rdquo;</p>
+            <div class="letter-actions">
+              <a class="letter-link" href="assets/endorsements/public/kickstart-public.pdf" download aria-label="Download public PDF: Kick Start Riding &amp; Driving School recommendation letter">Download public PDF &#8595;</a>
+            </div>
+            <p class="letter-signer">16 February 2024</p>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: Kick Start Riding &amp; Driving School recommendation letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>Kick Start Riding and Driving School. 16th February 2024.</p>
+                <p>To Whom It May Concern</p>
+                <p>Dear Sir/Madame</p>
+                <p>I am writing to confirm that Kick Start Riding and Driving School has utilized the services of Shan-Phil Training services for Professional Development Training sessions with staff. During these sessions the company exceptional proficiency in executing the objectives of the training, which was tailored to the HR concerns I had.</p>
+                <p>We had the opportunity to work with Mrs. Shaniel Phillip, CEO of Shan-Phil Training, and her depth of knowledge in the field was evident. She was able to turn the jargon into relatable scenarios specific to our line of work, which effectively engaged our staff, encouraged active participation and fostered enthusiasm for the subject matter. Mrs. Phillip’s passion for her work was palpable and undoubtedly contributed to the success of the training sessions.</p>
+                <p>Based on our experience, I wholeheartedly recommend Shan-Phil Training for any training purposes you may have. Mrs. Phillip’s dedication to her craft ensures that she will approach any task with the utmost commitment and professionalism. I have every confidence that she will excel in any endeavour, and her students will greatly benefit from her expertise.</p>
+                <p>Should you require any further information, please do not hesitate to contact me.</p>
+                <p>Sincerely, Avellina Stacy Nelson, Owner/Director, Kick Start. [Handwritten signature withheld.]</p>
+              </div>
+            </details>
+          </div>
+          <div class="letter-media">
+            <a href="assets/endorsements/public/kickstart-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the Kick Start letter of recommendation at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/kickstart-public.png" alt="Letter of recommendation for Shan-Phill Training from Kick Start Riding & Driving School, signed by Avellina Stacy Nelson" width="1081" height="1400" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="letter-card reveal" id="slisba">
+          <div>
+            <div class="letter-org">St. Lucia Industrial &amp; Small Business Association (SLISBA)</div>
+            <h3>Flavia Cherry &middot; Executive Vice President, SLISBA</h3>
+            <p class="letter-quote">&ldquo;Shaniel is a very committed and passionate trainer, who is always willing to go way beyond the call of duty&hellip; I recommend Shaniel very highly, for any work which involves outreach and training of MSMEs.&rdquo;</p>
+            <div class="letter-actions">
+              <a class="letter-link" href="assets/endorsements/public/slisba-public.png" download aria-label="Download public PNG: SLISBA reference letter">Download public PNG &#8595;</a>
+            </div>
+            <p class="letter-signer">16 February 2024</p>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: SLISBA reference letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>St. Lucia Industrial and Small Business Association (SLISBA). February 16th 2024.</p>
+                <p>TO WHOM IT MAY CONCERN (Reference for Ms. Shaniel Phillip)</p>
+                <p>This letter serves to confirm that Ms. Shaniel Phillip has been a very valuable affiliate of the St. Lucia Industrial and Small Business Association (SLISBA) for the past seven (7) years, during which time she has assisted the Association in the training and capacity building of its members.</p>
+                <p>Shaniel is a very committed and passionate trainer, who is always willing to go way beyond the call of duty to provide outreach and support for our members who need assistance. She has always been driven to work with members from all sectors and has volunteered on many occasions, to assist SLISBA in preparing its annual training schedule.</p>
+                <p>I recommend Shaniel very highly, for any work which involves outreach and training of MSMEs. Because of her passion and commitment, I have no doubt that she will do a great job, if she is given the opportunity to continue this kind of work.</p>
+                <p>Yours sincerely, Flavia Cherry, Executive Vice President – SLISBA. [Handwritten signature withheld.]</p>
+              </div>
+            </details>
+          </div>
+          <div class="letter-media">
+            <a href="assets/endorsements/public/slisba-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the SLISBA reference letter at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/slisba-public.png" alt="Reference letter for Shan-Phill Training from SLISBA, signed by Flavia Cherry" width="1017" height="1400" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="letter-card reveal" id="new-beginnings">
+          <div>
+            <div class="letter-org">New Beginnings Transit Home &middot; Ministry of Equity, Social Justice &amp; Empowerment (Government of Saint Lucia)</div>
+            <h3>Avice Charles-Inglis &middot; Manager</h3>
+            <p class="letter-quote">&ldquo;I have had the privilege of working closely with Mrs. Shaniel Phillip&hellip; and have witnessed firsthand her exceptional training skills, professionalism, dedication and passion for empowering others. &hellip; I therefore recommend Shan-Phil Training as a training institution of choice without hesitation.&rdquo;</p>
+            <div class="letter-actions">
+              <a class="letter-link" href="assets/endorsements/public/new-beginnings-public.pdf" download aria-label="Download public PDF: New Beginnings Transit Home recommendation letter">Download public PDF &#8595;</a>
+            </div>
+            <p class="letter-signer">11 April 2024</p>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: New Beginnings Transit Home recommendation letter">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>Government of Saint Lucia. New Beginnings Transit Home. Ministry of Equity, Social Justice &amp; Empowerment. April 11th, 2024. Correspondence on this matter should be addressed to the Manager.</p>
+                <p>To Whom It May Concern</p>
+                <p>I am writing to confirm that the New Beginnings Transit Home has utilized the services of Shan-Phill Training for the professional development of staff at our agency. As the Manager of the New Beginnings Transit Home, I have had the privilege of working closely with Mrs. Shaniel Phillip, the Managing Director of Shan-Phill Training and have witnessed firsthand her exceptional training skills, professionalism, dedication and passion for empowering others.</p>
+                <p>Based on my experience and observations, I committedly recommend Shan-Phill Training for the delivery of high quality training services. Their training services are highly effective in achieving desired learning outcomes and Shan-Phill Training is an exceptional choice for business or personal development programs. Participants have expressed deep satisfaction with the quality of instruction, dynamic presentation style, relevance of content to the workplace and the practicality of application.</p>
+                <p>I therefore recommend Shan-Phil Training as a training institution of choice without hesitation.</p>
+                <p>Should you require further information, please contact Mrs. Avice Charles-Inglis – Manager at telephone numbers [direct contact numbers omitted from text].</p>
+                <p>We thank you for your kind consideration and support.</p>
+                <p>Yours Faithfully, Avice Charles-Inglis (Mrs.), Manager. [Handwritten signature withheld.]</p>
+              </div>
+            </details>
+          </div>
+          <div class="letter-media">
+            <a href="assets/endorsements/public/new-beginnings-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the New Beginnings Transit Home letter of recommendation at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/new-beginnings-public.png" alt="Letter of recommendation for Shan-Phill Training from New Beginnings Transit Home, Government of Saint Lucia, signed by Avice Charles-Inglis" width="1082" height="1400" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACCREDITATION & CERTIFICATION ============ -->
+  <section class="section" id="accreditation">
+    <div class="container">
+      <div class="section-head reveal" style="max-width:660px; margin-bottom:48px;">
+        <div class="eyebrow">Accreditation &amp; certification</div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.1rem);">Officially registered, approved, and permitted to train.</h2>
+        <p>NextGen Skills Foundation is a registered organization with the Government of Saint Lucia, and its training delivery partner, Shan-Phill Training, operates under a Ministry of Education permit and is certified as an approved centre by SLCTVET &mdash; the credentials that put this work on an official footing.</p>
+      </div>
+
+      <div class="cred-grid">
+
+        <article class="cred-card reveal" id="registration">
+          <div class="gb-icon">
+            <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L21 7V13C21 18 17.5 21.7 13 23C8.5 21.7 5 18 5 13V7L13 3Z" stroke="#04BF46" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 13L12 15.5L17 10" stroke="#04BF46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Certificate of Registration</h3>
+          <p>NextGen Skills Foundation is certified by the Ministry of Equity, Social Justice and Empowerment as a bona fide organization recognized by the Government of Saint Lucia.</p>
+          <ul class="facts">
+            <li><strong>Registered organization:</strong> NextGen Skills Foundation</li>
+            <li><strong>Recognition period:</strong> June 24, 2025 &ndash; June 24, 2027</li>
+            <li><strong>Issued by:</strong> Ministry of Equity, Social Justice and Empowerment</li>
+          </ul>
+          <div class="letter-actions">
+            <a class="letter-link" href="assets/endorsements/public/registration-public.pdf" download aria-label="Download public PDF: NextGen Skills Foundation Certificate of Registration">Download public PDF &#8595;</a>
+          </div>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: NextGen Skills Foundation Certificate of Registration">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>Ministry of Equity, Social Justice and Empowerment. Certifies that NEXTGEN SKILLS FOUNDATION is a bona fide organization recognized by this Ministry for a period of two (2) years.</p>
+                <p>From: June 24, 2025. To: June 24, 2027.</p>
+                <p>Permanent Secretary; Director Social Transformation. [Both handwritten signatures withheld.] Official Ministry stamp dated June 24, 2025.</p>
+              </div>
+            </details>
+          <div class="cred-media">
+            <a href="assets/endorsements/public/registration-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the NextGen Skills Foundation certificate of registration at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/registration-public.png" alt="Certificate of Registration issued to NextGen Skills Foundation by the Ministry of Equity, Social Justice and Empowerment, recognized June 24, 2025 to June 24, 2027" width="1280" height="975" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="cred-card reveal" id="certificate">
+          <div class="gb-icon">
+            <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L21 7V13C21 18 17.5 21.7 13 23C8.5 21.7 5 18 5 13V7L13 3Z" stroke="#04BF46" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 13L12 15.5L17 10" stroke="#04BF46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>SLCTVET Approved Centre</h3>
+          <p>Shan-Phill Training is certified as an Approved Centre by the Saint Lucia Council for Technical and Vocational Education and Training (SLCTVET), the national body responsible for CVQ certification standards.</p>
+          <ul class="facts">
+            <li><strong>Centre number:</strong> SPHT23-04/25</li>
+            <li><strong>Approval period:</strong> May 2025 &ndash; April 2028</li>
+            <li><strong>Issued by:</strong> The Saint Lucia Council for Technical and Vocational Education and Training</li>
+          </ul>
+          <div class="letter-actions">
+            <a class="letter-link" href="assets/endorsements/public/certificate-public.pdf" download aria-label="Download public PDF: SLCTVET Approved Centre Certificate">Download public PDF &#8595;</a>
+          </div>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: SLCTVET Approved Centre Certificate">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>The Saint Lucia Council For Technical and Vocational Education and Training (SLCTVET). CERTIFICATE — APPROVED CENTRE — SHAN-PHILL TRAINING.</p>
+                <p>Approval Period: May 2025 – April 2028. Centre Number: SPHT23-04/25.</p>
+                <p>Chairperson – SLCTVET; Executive Director – SLCTVET. [Both handwritten signatures withheld.] Date Awarded: 07 May 2025.</p>
+              </div>
+            </details>
+          <div class="cred-media">
+            <a href="assets/endorsements/public/certificate-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the SLCTVET Approved Centre certificate at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/certificate-public.png" alt="SLCTVET Approved Centre certificate issued to Shan-Phill Training, Centre Number SPHT23-04/25, approval period May 2025 to April 2028" width="857" height="1280" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+        <article class="cred-card reveal" id="permit">
+          <div class="gb-icon">
+            <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L21 7V13C21 18 17.5 21.7 13 23C8.5 21.7 5 18 5 13V7L13 3Z" stroke="#04BF46" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 13L12 15.5L17 10" stroke="#04BF46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Private Educational Institution Permit</h3>
+          <p>Shan-Phill Training holds a Private Educational Institution Permit from the Ministry of Education, granted under the Saint Lucia Education Act, authorizing it to deliver training leading to CVQ certification.</p>
+          <ul class="facts">
+            <li><strong>Issued by:</strong> Ministry of Education, Sustainable Development, Innovation, Science, Technology and Vocational Training</li>
+            <li><strong>Approved courses:</strong> Electrical Installation (all levels), Community Tourism, Customer Service, Supervisory Management</li>
+            <li><strong>Permit period:</strong> May 10, 2025 &ndash; May 9, 2028</li>
+          </ul>
+          <div class="letter-actions">
+            <a class="letter-link" href="assets/endorsements/public/permit-public.pdf" download aria-label="Download public PDF: Private Educational Institution Permit">Download public PDF &#8595;</a>
+          </div>
+            <details class="document-text">
+              <summary aria-label="Read accessible text: Private Educational Institution Permit">Read accessible text</summary>
+              <div class="document-transcript">
+                <p class="transcript-note">Text of this public document. Nonessential letterhead contact details and handwritten signatures, where applicable, are not reproduced here.</p>
+                <p>Ministry of Education, Sustainable Development, Innovation, Science, Technology and Vocational Training. PRIVATE EDUCATIONAL INSTITUTION PERMIT.</p>
+                <p>Permission is hereby granted to Shaniel Phillip of SHAN-PHILL Training to operate a private educational institution to provide training services leading to the award of CVQ certification under the provisions made in accordance with Section 97 Division 2 of the Saint Lucia Education Act (Chapter 18.01) revised edition as at 31 December 2005. The institution will offer the following courses:</p>
+                <ul><li>Electrical Installation levels</li><li>Community Tourism</li><li>Customer Services</li><li>Supervisory Management</li></ul>
+                <p>Expiry Date of Permit: May 9th, 2028. Granted this the 10th Day of May, 2025. Minister. [Handwritten signature withheld.]</p>
+              </div>
+            </details>
+          <div class="cred-media">
+            <a href="assets/endorsements/public/permit-public.png" target="_blank" rel="noopener noreferrer" aria-label="View the Private Educational Institution Permit at full size (opens in a new tab)">
+              <img src="assets/endorsements/public/permit-public.png" alt="Private Educational Institution Permit issued to Shaniel Phillip of Shan-Phill Training by the Ministry of Education, valid to May 9, 2028" width="989" height="1280" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer role="contentinfo">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-logo">
+        <picture>
+          <source srcset="assets/logo-footer.webp" type="image/webp">
+          <img src="assets/logo-footer.png" width="461" height="180" loading="lazy" decoding="async" alt="NextGen Skills Foundation">
+        </picture>
+      </div>
+      <p class="footer-desc">Preparing the next generation with essential skills &mdash; practical vocational training, CVQ certification and personal development in Saint Lucia.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Navigate</h3>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#programme">Our Work</a></li>
+        <li><a href="index.html#impact">Impact</a></li>
+        <li><a href="index.html#get-involved">Get Involved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/nextgenskillsfoundation/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="mailto:nextgenskillsfoundation@gmail.com">Email us</a></li>
+        <li><a href="shan-philltraining.html">Shan-Phill Training</a></li>
+        <li><a href="/legal.html">Legal &amp; Privacy</a></li>
+        <li><a href="/legal.html#accessibility">Accessibility</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <ul>
+        <li><a class="contact-item" href="mailto:nextgenskillsfoundation@gmail.com"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.25" y="3" width="13.5" height="10" rx="1.5" stroke="#fff" stroke-width="1.3"/><path d="M2 4L8 9L14 4" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>nextgenskillsfoundation@gmail.com</a></li>
+        <li><a class="contact-item" href="tel:+17587127876"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.4 2.3H5.3C5.7 2.3 6 2.6 6.1 3L6.7 5.5C6.8 5.8 6.7 6.2 6.4 6.4L5.2 7.4C6.1 9.1 7.5 10.5 9.2 11.4L10.2 10.2C10.4 9.9 10.8 9.8 11.1 9.9L13.6 10.5C14 10.6 14.3 10.9 14.3 11.3V13.2C14.3 13.8 13.8 14.3 13.2 14.3C7 14.2 2.1 9.3 2 3.1C2 2.6 2.5 2.1 3.1 2.1L3.4 2.3Z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>1-758-7127876</a></li>
+        <li><span class="contact-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14.5C8 14.5 13 10.4 13 6.5C13 3.7 10.8 1.5 8 1.5C5.2 1.5 3 3.7 3 6.5C3 10.4 8 14.5 8 14.5Z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.9" stroke="#fff" stroke-width="1.3"/></svg>Saint Lucia</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span id="year"></span> NextGen Skills Foundation. All rights reserved.</span>
+    <span style="display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+      <a href="/legal.html#ccpa-rights" style="color:inherit; text-decoration:none;">Privacy choices</a>
+      <span>Jamal Samuel built</span>
+    </span>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Light / dark theme toggle
+  (function(){
+    const html = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    function setLabel(){
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+    setLabel();
+    btn.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        try { localStorage.setItem('nextgen-theme', 'light'); } catch(e) {}
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('nextgen-theme', 'dark'); } catch(e) {}
+      }
+      setLabel();
+    });
+  })();
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  const mobile = window.matchMedia('(max-width: 940px)');
+  const background = [document.querySelector('main'), document.querySelector('footer'), document.querySelector('.skip-link')].filter(Boolean);
+  function setMenu(open, returnFocus=false){
+    const isOpen = Boolean(open && mobile.matches);
+    mainNav.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    background.forEach(el => { el.inert = isOpen; });
+    if (isOpen) mainNav.querySelector('a')?.focus();
+    else if (returnFocus && mobile.matches) menuToggle.focus();
+  }
+  menuToggle.addEventListener('click', () => setMenu(!mainNav.classList.contains('open'), true));
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mainNav.classList.contains('open')) setMenu(false, true);
+  });
+  if (typeof mobile.addEventListener === 'function') mobile.addEventListener('change', () => setMenu(false));
+  else if (typeof mobile.addListener === 'function') mobile.addListener(() => setMenu(false));
+  document.documentElement.classList.add('menu-ready');
+
+  // Scroll reveal
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+  // Content stays visible when motion is reduced or the observer is unavailable.
+}); // end DOMContentLoaded
+</script>
+
+</body>
+</html>
