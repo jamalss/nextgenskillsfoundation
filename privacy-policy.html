@@ -5,27 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'self';
-               script-src 'self';
-               style-src 'self' 'unsafe-inline';
+      content="default-src 'none';
+               script-src 'none';
+               style-src 'sha256-xPWZfec2kJjs5CtpqYcvwRUUFi8SJVRCUYDIHn4O0ZY=';
+               img-src 'self';
                object-src 'none';
-               base-uri 'self';
-               form-action 'self';">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
+               base-uri 'none';
+               form-action 'none';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
 
-<!-- This page has moved. Retained as a redirect stub (rather than deleted outright) so that any
-     bookmarks, backlinks or search results already pointing at /privacy-policy.html land somewhere
-     useful instead of a dead 404 — GitHub Pages has no server-side redirect, so this is the static-site
-     equivalent of a 301. Safe to delete once nothing is observed hitting this URL anymore. -->
+<!-- Legacy privacy-policy URL: retain the instant redirect and a manual fallback link. -->
 <meta http-equiv="refresh" content="0; url=/legal.html">
 <link rel="canonical" href="https://www.nextgenskillsfoundation.com/legal.html">
 <meta name="robots" content="noindex, follow">
 <title>This page has moved | NextGen Skills Foundation</title>
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:sans-serif; text-align:center; padding:24px; background:#FBFCFD; color:#16202B; }
+  main{ min-width:0; max-width:100%; overflow-wrap:anywhere; }
+  p{ line-height:1.5; }
+  a{ color:#0000EE; text-decoration:underline; }
+  a:visited{ color:#551A8B; }
+  a:focus-visible{ outline:3px solid #16202B; outline-offset:3px; }
+</style>
 </head>
-<body style="margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:sans-serif; text-align:center; padding:24px; background:#FBFCFD; color:#16202B;">
-  <p>This page has moved. If you are not redirected automatically,
-    <a href="/legal.html">click here to go to Legal &amp; Privacy</a>.</p>
+<body>
+  <main>
+    <p>This page has moved. If you are not redirected automatically,
+      <a href="/legal.html">go to Legal &amp; Privacy</a>.</p>
+  </main>
 </body>
 </html>
